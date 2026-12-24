@@ -1,0 +1,21 @@
+Thu Dec 24 22:24:45 UTC 2026
+Ubuntu 24.04.5 LTS
+6.8.0-147-generic
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+cmake version 3.28.3
+OAI c5d3ed26ded26cf8ac46e47dc6d9afc807c6dc93
+FlexRIC fbd9859e79ebbcda5b82729dfc0d1836463004b5
+asn1c 940dd5f
+mysql:8.0
+oaisoftwarealliance/oai-amf:v2.0.1
+oaisoftwarealliance/oai-ausf:v2.0.1
+oaisoftwarealliance/oai-nrf:v2.0.1
+oaisoftwarealliance/oai-smf:v2.0.1
+oaisoftwarealliance/oai-udm:v2.0.1
+oaisoftwarealliance/oai-udr:v2.0.1
+oaisoftwarealliance/oai-upf:v2.0.1
+oaisoftwarealliance/trf-gen-cn5g:latest
+E2AP_VERSION:STRING=E2AP_V2
+KPM_VERSION:STRING=KPM_V2_03

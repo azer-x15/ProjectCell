@@ -1,0 +1,17 @@
+[NR_RRC] [UE 0] RNTI 0x0000 SIB1 decoded
+[NR_RRC] [UE 0] RNTI 0xaee2 State = NR_RRC_CONNECTED
+[NAS]    Generate Initial NAS Message: Registration Request
+[NAS]    [UE 0] Received NR_NAS_CONN_ESTABLISH_IND: asCause 0
+[NAS]    [UE 0] Received NAS_DOWNLINK_DATA_IND type FGS_AUTHENTICATION_REQUEST with length 42
+[NAS]    [UE 0] Received NAS_DOWNLINK_DATA_IND type FGS_SECURITY_MODE_COMMAND with length 21
+[NAS]    Generate Initial NAS Message: Registration Request
+[NAS]    [UE 0] Received NAS_DOWNLINK_DATA_IND type FGS_REGISTRATION_ACCEPT with length 61
+[NAS]    Received Registration Accept with result 3GPP
+[NAS]    SMS not allowed in 5GS Registration Result
+[NAS]    Send NAS_UPLINK_DATA_REQ message(RegistrationComplete)
+[NAS]    requested PDU session ID 1 type 1 NSSAI 1.16777215 DNN oai
+[NAS]    Send NAS_UPLINK_DATA_REQ message(PduSessionEstablishRequest)
+[NR_RRC] [UE 0] RNTI 0xaee2 State = NR_RRC_CONNECTED
+[NAS]    [UE 0] Received NAS_CONN_ESTABLI_CNF: errCode 1, length 99
+[NAS]    Received PDU Session Establishment Accept, UE IPv4: 10.0.0.2
+[OIP]    TUN Interface oaitun_ue1 successfully configured, IPv4 10.0.0.2, IPv6 (null)

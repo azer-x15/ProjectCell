@@ -1,0 +1,14 @@
+mysql	Up About a minute (healthy)
+oai-amf	Up About a minute (healthy)
+oai-ausf	Up About a minute (healthy)
+oai-ext-dn	Up About a minute (healthy)
+oai-nrf	Up About a minute (healthy)
+oai-smf	Up About a minute (healthy)
+oai-udm	Up About a minute (healthy)
+oai-udr	Up About a minute (healthy)
+oai-upf	Up About a minute (healthy)
+ric	running (pid 351771)
+gnb	running (pid 351828)
+ue	running (pid 351962)
+UE IP	10.0.0.2
+ping UE -> ext-dn	ok
