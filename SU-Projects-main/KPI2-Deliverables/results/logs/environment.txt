@@ -1,0 +1,20 @@
+Ubuntu 24.04.5 LTS
+6.8.0-147-generic
+4
+               total        used        free      shared  buff/cache   available
+Mem:            7941        2310         261           1        5726        5631
+Swap:           8191           1        8190
+oaisoftwarealliance/oai-upf:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/oai-smf:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/oai-amf:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/oai-ausf:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/oai-udm:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/oai-udr:v2.0.1 Up About an hour (healthy)
+oaisoftwarealliance/trf-gen-cn5g:latest Up About an hour (healthy)
+oaisoftwarealliance/oai-nrf:v2.0.1 Up About an hour (healthy)
+mysql:8.0 Up About an hour (healthy)
+openairinterface5g c5d3ed26ded26cf8ac46e47dc6d9afc807c6dc93
+flexric fbd9859e79ebbcda5b82729dfc0d1836463004b5
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+iperf 3.16 (cJSON 1.7.15)

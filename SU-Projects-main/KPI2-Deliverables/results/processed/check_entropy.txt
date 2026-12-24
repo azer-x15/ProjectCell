@@ -1,0 +1,1 @@
+1929 values compared, largest difference 0.000050 bit (CSV rounding: 0.0001)

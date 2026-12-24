@@ -1,0 +1,16 @@
+PASS  empty histogram is not valid
+PASS  one MCS: H = 0 bit, mean 20, share 1
+PASS  too few PRBs is not valid
+PASS  two equal MCS: H = 1 bit
+PASS  shares 1/4 1/4 1/2: H = 1.5 bits
+PASS  16 equal MCS: H = 4 bits
+PASS  first report gives no value
+PASS  second report is accepted
+PASS  only the difference is counted
+PASS  window of 2 reports: H = 1 bit
+PASS  oldest report leaves the window: H = 0
+PASS  counter reset is detected
+PASS  works again after a reset
+PASS  32-bit counter wrap is handled
+ALL TESTS PASSED
+Built /ProjetCell/SU-Projects-main/KPI2-Deliverables/code/xapp/build/xapp_kpi2_mcs_entropy

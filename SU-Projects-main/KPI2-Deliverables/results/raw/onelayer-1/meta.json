@@ -1,0 +1,33 @@
+{
+ "rate": "6M",
+ "extra": "",
+ "period_ms": 1000,
+ "window": 10,
+ "note": "KPI2_LAYERS=1",
+ "phases": [
+  {
+   "phase": "before",
+   "profile": "const,8",
+   "start": 1798156188.5670753,
+   "end": 1798156200.5670753
+  },
+  {
+   "phase": "during",
+   "profile": "sine,8,5,10",
+   "start": 1798156200.5671413,
+   "end": 1798156232.5671413
+  }
+ ],
+ "exit_codes": [
+  [
+   "iperf3",
+   0
+  ],
+  [
+   "xapp_kpi2_mcs_entropy",
+   0
+  ]
+ ],
+ "update_interval_s": 0.02,
+ "link_ok_at_end": true
+}

@@ -5,7 +5,7 @@
 | Name | `CARR.PDSCHMCSEntropy` (our name, not a 3GPP counter) |
 | Source | `CARR.PDSCHMCSDist`, 3GPP TS 28.552 §5.1.1.12.1: PRBs scheduled in downlink with each MCS |
 | Unit | bit |
-| Range | 0 to log2(number of MCS values): 0 to 4.8 bits with the 28 MCS of table 2 |
+| Range | 0 to log2(number of MCS values): 0 to 4.9 bits with the 29 MCS (0-28) of the MCS table used here |
 | Report period | 1 s |
 | Aggregation window | W = 10 s, sliding, updated every second |
 | Scope | per UE (see note) |

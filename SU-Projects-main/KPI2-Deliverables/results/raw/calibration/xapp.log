@@ -1,0 +1,137 @@
+[UTIL]: Setting the config -c file to /usr/local/etc/flexric/flexric.conf
+[UTIL]: Setting path -p for the shared libraries to /usr/local/lib/flexric/
+[xAapp]: Initializing ... 
+[xApp]: nearRT-RIC IP Address = 127.0.0.1, PORT = 36422
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libslice_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libpdcp_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libmac_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libtc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libkpm_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libccc_sm.so 
+[CCC SM Agent]: Initialized with JSON-based encoding
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librlc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libgtp_sm.so 
+[NEAR-RIC]: Loading SM ID = 145 with def = SLICE_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 3 with def = ORAN-E2SM-RC 
+[NEAR-RIC]: Loading SM ID = 144 with def = PDCP_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 142 with def = MAC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 146 with def = TC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 2 with def = ORAN-E2SM-KPM 
+[NEAR-RIC]: Loading SM ID = 4 with def = ORAN-E2SM-CCC 
+[NEAR-RIC]: Loading SM ID = 143 with def = RLC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 148 with def = GTP_STATS_V0 
+[xApp]: DB filename = /tmp/xapp_db_1798152158962042 
+ [xApp]: E42 SETUP-REQUEST tx
+[xApp]: E42 SETUP-RESPONSE rx 
+[xApp]: xApp ID = 8 
+KPI 2: period 1000 ms, window 10 reports, mode all
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 1 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 2 
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 2 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 2 
+    4.1s  H=2.31 bit  mean MCS=15.7  top MCS= 23%  | thp DL= 23483.0 kbps  RLC delay=   82521 us  UEs=1
+    5.1s  H=3.26 bit  mean MCS=18.0  top MCS= 11%  | thp DL= 33484.7 kbps  RLC delay=   56492 us  UEs=1
+    6.1s  H=3.22 bit  mean MCS=19.7  top MCS= 27%  | thp DL= 33444.0 kbps  RLC delay=   92600 us  UEs=1
+    7.2s  H=2.74 bit  mean MCS=20.8  top MCS= 46%  | thp DL= 43486.8 kbps  RLC delay=  145043 us  UEs=1
+    8.1s  H=2.47 bit  mean MCS=21.3  top MCS= 55%  | thp DL= 29545.2 kbps  RLC delay=       0 us  UEs=1
+    9.1s  H=2.47 bit  mean MCS=21.3  top MCS= 55%  | thp DL=  1110.8 kbps  RLC delay=   14894 us  UEs=1
+   10.1s  H=2.11 bit  mean MCS=21.9  top MCS= 64%  | thp DL= 50816.6 kbps  RLC delay=   61951 us  UEs=1
+   11.1s  H=2.07 bit  mean MCS=21.9  top MCS= 65%  | thp DL=  6920.3 kbps  RLC delay=       0 us  UEs=1
+   12.1s  H=1.85 bit  mean MCS=22.2  top MCS= 70%  | thp DL= 43040.8 kbps  RLC delay=  118712 us  UEs=1
+   13.1s  H=1.89 bit  mean MCS=22.4  top MCS= 70%  | thp DL= 45312.3 kbps  RLC delay=  126862 us  UEs=1
+   14.1s  H=1.16 bit  mean MCS=23.4  top MCS= 81%  | thp DL= 20645.0 kbps  RLC delay=       0 us  UEs=1
+   15.1s  H=0.88 bit  mean MCS=23.4  top MCS= 82%  | thp DL= 31585.8 kbps  RLC delay=  176091 us  UEs=1
+   16.1s  H=1.11 bit  mean MCS=22.9  top MCS= 69%  | thp DL= 30597.3 kbps  RLC delay=  257229 us  UEs=1
+   17.1s  H=1.45 bit  mean MCS=22.4  top MCS= 57%  | thp DL= 26027.3 kbps  RLC delay=       0 us  UEs=1
+   18.1s  H=1.47 bit  mean MCS=21.9  top MCS= 46%  | thp DL= 33601.9 kbps  RLC delay=  153852 us  UEs=1
+   19.1s  H=1.42 bit  mean MCS=21.7  top MCS= 53%  | thp DL= 34117.4 kbps  RLC delay=  157145 us  UEs=1
+   20.1s  H=1.30 bit  mean MCS=21.1  top MCS= 66%  | thp DL= 37675.5 kbps  RLC delay=  173398 us  UEs=1
+   21.1s  H=1.41 bit  mean MCS=20.9  top MCS= 67%  | thp DL= 33618.1 kbps  RLC delay=   77194 us  UEs=1
+   22.1s  H=1.29 bit  mean MCS=20.5  top MCS= 75%  | thp DL= 27271.4 kbps  RLC delay=  128663 us  UEs=1
+   23.1s  H=0.80 bit  mean MCS=20.1  top MCS= 86%  | thp DL= 36791.0 kbps  RLC delay=  144519 us  UEs=1
+   24.1s  H=0.50 bit  mean MCS=19.9  top MCS= 91%  | thp DL= 31460.3 kbps  RLC delay=       0 us  UEs=1
+   25.1s  H=0.95 bit  mean MCS=19.2  top MCS= 82%  | thp DL= 18233.1 kbps  RLC delay=  211684 us  UEs=1
+   26.1s  H=1.20 bit  mean MCS=18.5  top MCS= 71%  | thp DL= 20477.9 kbps  RLC delay=  233840 us  UEs=1
+   27.1s  H=1.22 bit  mean MCS=17.9  top MCS= 65%  | thp DL= 19084.1 kbps  RLC delay=  229278 us  UEs=1
+   28.1s  H=1.31 bit  mean MCS=17.2  top MCS= 55%  | thp DL= 19225.8 kbps  RLC delay=  249422 us  UEs=1
+   29.1s  H=1.34 bit  mean MCS=16.6  top MCS= 47%  | thp DL= 11488.0 kbps  RLC delay=       0 us  UEs=1
+   30.1s  H=1.35 bit  mean MCS=16.2  top MCS= 53%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   31.1s  H=1.12 bit  mean MCS=15.7  top MCS= 61%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   32.1s  H=0.86 bit  mean MCS=14.9  top MCS= 72%  | thp DL= 17420.3 kbps  RLC delay=  288768 us  UEs=1
+   33.1s  H=0.57 bit  mean MCS=13.9  top MCS= 87%  | thp DL= 20168.6 kbps  RLC delay=  339126 us  UEs=1
+   34.1s  H=0.10 bit  mean MCS=12.9  top MCS= 99%  | thp DL= 18877.0 kbps  RLC delay=  434508 us  UEs=1
+   35.1s  H=0.61 bit  mean MCS=12.3  top MCS= 85%  | thp DL= 18877.0 kbps  RLC delay=  434508 us  UEs=1
+   36.1s  H=0.87 bit  mean MCS=11.6  top MCS= 72%  | thp DL= 12057.8 kbps  RLC delay=  676609 us  UEs=1
+   37.1s  H=1.00 bit  mean MCS=10.9  top MCS= 59%  | thp DL= 12373.2 kbps  RLC delay=  787671 us  UEs=1
+   38.1s  H=1.01 bit  mean MCS=10.3  top MCS= 55%  | thp DL= 12813.3 kbps  RLC delay=  791054 us  UEs=1
+   39.1s  H=0.95 bit  mean MCS= 9.8  top MCS= 65%  | thp DL= 12579.0 kbps  RLC delay=  862396 us  UEs=1
+   40.1s  H=0.91 bit  mean MCS= 9.6  top MCS= 69%  | thp DL= 12355.4 kbps  RLC delay=  918508 us  UEs=1
+   41.1s  H=0.87 bit  mean MCS= 9.4  top MCS= 72%  | thp DL= 12884.8 kbps  RLC delay=  933585 us  UEs=1
+   42.1s  H=0.72 bit  mean MCS= 9.0  top MCS= 81%  | thp DL= 11865.8 kbps  RLC delay=  745360 us  UEs=1
+   43.1s  H=0.46 bit  mean MCS= 8.4  top MCS= 91%  | thp DL= 12813.3 kbps  RLC delay= 1052178 us  UEs=1
+   44.1s  H=0.09 bit  mean MCS= 8.0  top MCS= 99%  | thp DL= 11791.6 kbps  RLC delay=  832952 us  UEs=1
+   45.1s  H=0.64 bit  mean MCS= 7.7  top MCS= 89%  | thp DL=  8395.1 kbps  RLC delay= 1124454 us  UEs=1
+   46.1s  H=0.91 bit  mean MCS= 7.5  top MCS= 79%  | thp DL=  9312.9 kbps  RLC delay= 1098215 us  UEs=1
+   47.1s  H=1.08 bit  mean MCS= 7.3  top MCS= 69%  | thp DL=  8959.1 kbps  RLC delay= 1192735 us  UEs=1
+   48.1s  H=1.18 bit  mean MCS= 7.1  top MCS= 60%  | thp DL=  8919.8 kbps  RLC delay= 1306436 us  UEs=1
+   49.1s  H=1.22 bit  mean MCS= 6.9  top MCS= 49%  | thp DL=  9413.1 kbps  RLC delay= 1311712 us  UEs=1
+   50.1s  H=1.35 bit  mean MCS= 6.7  top MCS= 54%  | thp DL=  9413.1 kbps  RLC delay= 1311712 us  UEs=1
+   51.1s  H=1.43 bit  mean MCS= 6.4  top MCS= 60%  | thp DL=  7967.9 kbps  RLC delay= 1348996 us  UEs=1
+   52.1s  H=1.43 bit  mean MCS= 6.2  top MCS= 65%  | thp DL=  8092.4 kbps  RLC delay= 1224038 us  UEs=1
+   53.1s  H=1.31 bit  mean MCS= 5.9  top MCS= 72%  | thp DL=  8072.6 kbps  RLC delay= 1683679 us  UEs=1
+   54.1s  H=0.98 bit  mean MCS= 5.7  top MCS= 78%  | thp DL=  8540.8 kbps  RLC delay= 1225937 us  UEs=1
+   55.1s  H=1.36 bit  mean MCS= 5.4  top MCS= 72%  | thp DL=  5136.0 kbps  RLC delay= 1932681 us  UEs=1
+   56.1s  H=1.68 bit  mean MCS= 5.1  top MCS= 61%  | thp DL=  5483.1 kbps  RLC delay= 2272882 us  UEs=1
+   57.1s  H=1.81 bit  mean MCS= 4.9  top MCS= 52%  | thp DL=  5965.9 kbps  RLC delay= 1998368 us  UEs=1
+   58.1s  H=1.86 bit  mean MCS= 4.7  top MCS= 42%  | thp DL=  6164.1 kbps  RLC delay= 1697228 us  UEs=1
+   59.1s  H=1.90 bit  mean MCS= 4.5  top MCS= 45%  | thp DL=  5692.9 kbps  RLC delay= 1017653 us  UEs=1
+   60.1s  H=1.88 bit  mean MCS= 4.3  top MCS= 50%  | thp DL=  5255.8 kbps  RLC delay= 1759916 us  UEs=1
+   61.1s  H=1.82 bit  mean MCS= 4.1  top MCS= 54%  | thp DL=  5723.4 kbps  RLC delay= 1764625 us  UEs=1
+   62.1s  H=1.63 bit  mean MCS= 4.0  top MCS= 62%  | thp DL=  5961.6 kbps  RLC delay= 1481441 us  UEs=1
+   63.1s  H=1.34 bit  mean MCS= 3.9  top MCS= 70%  | thp DL=  5470.5 kbps  RLC delay=       0 us  UEs=1
+   64.1s  H=1.02 bit  mean MCS= 3.7  top MCS= 76%  | thp DL=  5176.1 kbps  RLC delay=  784984 us  UEs=1
+   65.1s  H=1.10 bit  mean MCS= 3.6  top MCS= 73%  | thp DL=  3274.4 kbps  RLC delay= 1721112 us  UEs=1
+   66.1s  H=1.13 bit  mean MCS= 3.4  top MCS= 69%  | thp DL=  3621.6 kbps  RLC delay= 2075650 us  UEs=1
+   67.1s  H=1.24 bit  mean MCS= 3.2  top MCS= 58%  | thp DL=  3547.8 kbps  RLC delay= 2212418 us  UEs=1
+   68.1s  H=1.29 bit  mean MCS= 3.0  top MCS= 48%  | thp DL=  3547.8 kbps  RLC delay= 2212418 us  UEs=1
+   69.1s  H=1.21 bit  mean MCS= 2.8  top MCS= 55%  | thp DL=  3709.7 kbps  RLC delay= 2319527 us  UEs=1
+   70.1s  H=1.06 bit  mean MCS= 2.7  top MCS= 64%  | thp DL=  3453.6 kbps  RLC delay= 2432027 us  UEs=1
+   71.1s  H=0.84 bit  mean MCS= 2.5  top MCS= 73%  | thp DL=  3453.6 kbps  RLC delay= 2432027 us  UEs=1
+   72.1s  H=0.66 bit  mean MCS= 2.3  top MCS= 83%  | thp DL=  3314.8 kbps  RLC delay= 1812869 us  UEs=1
+   73.1s  H=0.40 bit  mean MCS= 2.2  top MCS= 92%  | thp DL=  3421.3 kbps  RLC delay= 2359207 us  UEs=1
+   74.1s  H=0.00 bit  mean MCS= 2.0  top MCS=100%  | thp DL=  3158.5 kbps  RLC delay= 2185655 us  UEs=1
+   75.1s  H=0.08 bit  mean MCS= 2.0  top MCS= 99%  | thp DL=   311.9 kbps  RLC delay=       0 us  UEs=1
+   76.1s  H=0.26 bit  mean MCS= 1.9  top MCS= 96%  | thp DL=   260.5 kbps  RLC delay=       0 us  UEs=1
+   77.1s  H=0.43 bit  mean MCS= 1.9  top MCS= 93%  | thp DL=   324.6 kbps  RLC delay=       0 us  UEs=1
+   78.1s  H=0.50 bit  mean MCS= 1.8  top MCS= 91%  | thp DL=    68.4 kbps  RLC delay=       0 us  UEs=1
+   79.1s  H=0.70 bit  mean MCS= 1.7  top MCS= 84%  | thp DL=   367.7 kbps  RLC delay=       0 us  UEs=1
+   80.1s  H=0.79 bit  mean MCS= 1.6  top MCS= 81%  | thp DL=   367.7 kbps  RLC delay=       0 us  UEs=1
+   81.1s  H=1.01 bit  mean MCS= 1.4  top MCS= 69%  | thp DL=   517.0 kbps  RLC delay=       0 us  UEs=1
+   82.1s  H=1.11 bit  mean MCS= 1.2  top MCS= 60%  | thp DL=    16.2 kbps  RLC delay=       0 us  UEs=1
+   83.1s  H=1.17 bit  mean MCS= 0.9  top MCS= 54%  | thp DL=    16.2 kbps  RLC delay=       0 us  UEs=1
+   84.1s  H=0.67 bit  mean MCS= 0.2  top MCS= 87%  | thp DL=    10.4 kbps  RLC delay=       0 us  UEs=1
+   85.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     8.9 kbps  RLC delay=       0 us  UEs=1
+   86.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=    46.1 kbps  RLC delay=       0 us  UEs=1
+   87.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   88.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   89.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   90.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   91.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   92.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   93.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   94.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   95.1s  H=0.00 bit  mean MCS= 0.0  top MCS=100%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   96.1s  H=(no data) 0.00 bit  mean MCS= 0.0  top MCS=  0%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   97.1s  H=(no data) 0.00 bit  mean MCS= 0.0  top MCS=  0%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   98.1s  H=(no data) 0.00 bit  mean MCS= 0.0  top MCS=  0%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+   99.1s  H=(no data) 0.00 bit  mean MCS= 0.0  top MCS=  0%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+  100.1s  H=(no data) 0.00 bit  mean MCS= 0.0  top MCS=  0%  | thp DL=     0.0 kbps  RLC delay=       0 us  UEs=1
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 1 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 2 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: Successfully stopped 
+KPI 2 xApp stopped

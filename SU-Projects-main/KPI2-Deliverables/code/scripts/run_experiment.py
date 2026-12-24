@@ -75,6 +75,7 @@ def main():
     p.add_argument("phases", nargs="+")
     p.add_argument("--out", required=True)
     p.add_argument("--rate", default="tcp", help="iperf3 UDP rate such as 10M, 'tcp' (saturated), or 'none'")
+    p.add_argument("--extra", default="", help="PHASE:RATE, a second UDP flow only during that phase, e.g. during:4M")
     p.add_argument("--period", type=int, default=1000, help="KPM report period (ms)")
     p.add_argument("--window", type=int, default=10, help="entropy window (number of reports)")
     p.add_argument("--note", default="")
@@ -118,6 +119,12 @@ def main():
             t0 = time.time()
             marks.append({"phase": name, "profile": spec, "start": t0, "end": t0 + sec})
             print(f"{name}: {spec} for {sec:.0f} s", flush=True)
+            if a.extra.split(":")[0] == name:
+                subprocess.run(["docker", "exec", "-d", "oai-ext-dn", "iperf3", "-s", "-1", "-p", "5202"])
+                time.sleep(0.5)
+                procs.append(subprocess.Popen(["iperf3", "-c", SERVER, "-p", "5202", "-B", ip, "-R", "-u", "-l", "1300", "-b", a.extra.split(":")[1],
+                                               "-t", str(int(sec - 1))], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+                t0 = time.time()
             last, k = None, 0
             while (t := k * DT) < sec:
                 v = round(fn(t), 2)
@@ -141,8 +148,8 @@ def main():
     alive = link_ok(ip)
     if not alive:
         print("WARNING: the radio link is lost at the end of this run")
-    meta = {"rate": a.rate, "period_ms": a.period, "window": a.window, "note": a.note, "phases": marks,
-            "exit_codes": {Path(q.args[0]).name: q.returncode for q in procs}, "update_interval_s": DT, "link_ok_at_end": alive}
+    meta = {"rate": a.rate, "extra": a.extra, "period_ms": a.period, "window": a.window, "note": a.note, "phases": marks,
+            "exit_codes": [[Path(q.args[0]).name, q.returncode] for q in procs], "update_interval_s": DT, "link_ok_at_end": alive}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
     print("saved", out)
 

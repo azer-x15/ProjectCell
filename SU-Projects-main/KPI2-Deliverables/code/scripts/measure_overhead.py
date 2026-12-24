@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Cost of the KPI: CPU and memory of each program, and E2 traffic, in three modes under the same 6 Mbit/s traffic:
+"""Cost of the KPI: CPU and memory of each program, and E2 traffic, in four modes under the same 6 Mbit/s traffic:
   none  no xApp       std  standard per-UE KPIs only       all  standard KPIs + CARR.PDSCHMCSDist + entropy
+  all1  same as all, but only 1 layer requested (KPI2_LAYERS=1): 96 counters instead of 768
 Usage: measure_overhead.py OUT.csv [repetitions] [seconds per measurement]"""
 import csv, os, re, subprocess, sys, time
 from pathlib import Path
 from run_experiment import XAPP, SERVER, ue_ip, link_ok
 
 out, reps, secs = Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 3, int(sys.argv[3]) if len(sys.argv) > 3 else 15
+MODES = ("none", "std", "all", "all1")
 TICK = os.sysconf("SC_CLK_TCK")
 pid = {n: open(f"/opt/cell/run/{n}.pid").read().strip() for n in ("gnb", "ric")}
 
@@ -25,17 +27,17 @@ if not link_ok(ip):
     raise SystemExit("The radio link does not work: run testbed.sh restart")
 subprocess.run("docker exec oai-ext-dn pkill -x iperf3; docker exec -d oai-ext-dn iperf3 -s", shell=True, capture_output=True)
 time.sleep(1)
-total = int(reps * 3 * (secs + 7) + 10)
+total = int(reps * 4 * (secs + 7) + 10)
 traffic = subprocess.Popen(["iperf3", "-c", SERVER, "-B", ip, "-R", "-u", "-b", "6M", "-l", "1300", "-t", str(total)], stdout=subprocess.DEVNULL)
 time.sleep(4)
 with open(out, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow("rep mode gnb_cpu_pct ric_cpu_pct xapp_cpu_pct xapp_rss_mb ric_rss_mb e2_kbytes_per_s e2_packets_per_s".split())
     for rep in range(reps):
-        for mode in ("none", "std", "all")[rep % 3:] + ("none", "std", "all")[:rep % 3]:
+        for mode in MODES[rep % 4:] + MODES[:rep % 4]:
             x = None
             if mode != "none":
-                x = subprocess.Popen([str(XAPP)], env=dict(os.environ, KPI2_MODE=mode, XAPP_DURATION=str(secs + 5)), stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                x = subprocess.Popen([str(XAPP)], env=dict(os.environ, KPI2_MODE="std" if mode == "std" else "all", KPI2_LAYERS="1" if mode == "all1" else "8", XAPP_DURATION=str(secs + 5)), stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
             time.sleep(4)
             # E2 link between gNB and RIC: SCTP port 36421 on the loopback interface
             cap = subprocess.Popen(["tcpdump", "-i", "lo", "-nn", "-q", "-e", "sctp port 36421"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)

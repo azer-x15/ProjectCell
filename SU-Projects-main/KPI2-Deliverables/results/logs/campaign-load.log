@@ -1,0 +1,28 @@
+== baseline-1 already done
+== baseline-2 already done
+== baseline-3 already done
+== static-1 already done
+== slow-1 already done
+== fast-1 already done
+== frozen-1 already done
+== fast-2 already done
+== frozen-2 already done
+== static-2 already done
+== slow-2 already done
+== frozen-3 already done
+== slow-3 already done
+== fast-3 already done
+== static-3 already done
+== sweep-1 already done
+== sweep-2 already done
+== sweep-3 already done
+== load-1 (try 1) 23:34:05
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/load-1
+== load-2 (try 1) 23:35:50
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/load-2
+== load-3 (try 1) 23:37:36
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/load-3
+CAMPAIGN END 23:39:21

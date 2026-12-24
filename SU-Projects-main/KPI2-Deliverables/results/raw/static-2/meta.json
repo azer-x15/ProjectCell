@@ -1,0 +1,39 @@
+{
+ "rate": "6M",
+ "extra": "",
+ "period_ms": 1000,
+ "window": 10,
+ "note": "",
+ "phases": [
+  {
+   "phase": "before",
+   "profile": "const,8",
+   "start": 1798153741.0503461,
+   "end": 1798153761.0503461
+  },
+  {
+   "phase": "during",
+   "profile": "const,8",
+   "start": 1798153761.0504625,
+   "end": 1798153801.0504625
+  },
+  {
+   "phase": "after",
+   "profile": "const,8",
+   "start": 1798153801.050553,
+   "end": 1798153821.050553
+  }
+ ],
+ "exit_codes": [
+  [
+   "iperf3",
+   0
+  ],
+  [
+   "xapp_kpi2_mcs_entropy",
+   0
+  ]
+ ],
+ "update_interval_s": 0.02,
+ "link_ok_at_end": true
+}

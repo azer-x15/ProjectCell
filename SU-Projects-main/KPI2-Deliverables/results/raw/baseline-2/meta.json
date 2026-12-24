@@ -1,0 +1,20 @@
+{
+ "rate": "tcp",
+ "period_ms": 1000,
+ "window": 10,
+ "note": "",
+ "phases": [
+  {
+   "phase": "stable",
+   "profile": "const,0",
+   "start": 1798152979.5252287,
+   "end": 1798153019.5252287
+  }
+ ],
+ "exit_codes": {
+  "iperf3": 0,
+  "xapp_kpi2_mcs_entropy": 0
+ },
+ "update_interval_s": 0.02,
+ "link_ok_at_end": true
+}

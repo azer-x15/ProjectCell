@@ -10,6 +10,8 @@
  *   KPI2_PERIOD_MS  report period (default 1000)       KPI2_CSV   result file, one line per report
  *   KPI2_WINDOW     window in reports (default 10)     KPI2_RAW   raw PRB histogram of each report
  *   KPI2_MODE       all | std (only the style 4 KPIs, used to measure the overhead)
+ *   KPI2_LAYERS     layers requested, 1-8 (default 8). PRBs sent with more layers are not counted, but
+ *                   fewer layers mean less E2 traffic: use the number of antennas of the cell.
  *   XAPP_DURATION   run time in s (read by FlexRIC)
  *
  * Derived from FlexRIC examples/xApp/c/monitor/xapp_kpm_moni.c (LicenseRef-CSSL-1.0). */
@@ -24,6 +26,7 @@
 
 #define KPM_RAN_FUNCTION 2
 #define MAX_LAYERS 8
+static int layers = MAX_LAYERS;
 #define MIN_PRB 100 /* below this, a window holds too little data for a distribution */
 static const char MCS_DIST[] = "CARR.PDSCHMCSDist";
 
@@ -175,7 +178,7 @@ static kpm_act_def_format_1_t action_format_1(ric_report_style_item_t const* sty
     meas_info_format_1_lst_t* m = &a.meas_info_lst[a.meas_info_lst_len++];
     m->meas_type.type = NAME_MEAS_TYPE;
     m->meas_type.name = copy_byte_array(name);
-    m->label_info_lst_len = is_mcs ? MAX_LAYERS * KPI2_BINS : 1;
+    m->label_info_lst_len = is_mcs ? (size_t)layers * KPI2_BINS : 1;
     m->label_info_lst = ecalloc(m->label_info_lst_len, sizeof(label_info_lst_t));
     if (!is_mcs) {
       m->label_info_lst[0].noLabel = ecalloc(1, sizeof(enum_value_e));
@@ -183,7 +186,7 @@ static kpm_act_def_format_1_t action_format_1(ric_report_style_item_t const* sty
       continue;
     }
     size_t n = 0; // X = layers 1-8, Y = MCS table 1-3, Z = MCS 0-31
-    for (uint32_t x = 1; x <= MAX_LAYERS; x++)
+    for (uint32_t x = 1; x <= (uint32_t)layers; x++)
       for (uint32_t y = 1; y <= KPI2_TABLES; y++)
         for (uint32_t z = 0; z < KPI2_MCS; z++, n++) {
           m->label_info_lst[n].distBinX = new_u16(x);
@@ -229,6 +232,7 @@ int main(int argc, char* argv[])
 {
   period_ms = env_int("KPI2_PERIOD_MS", 1000, 10, 60000);
   kpi.window = env_int("KPI2_WINDOW", 10, 1, KPI2_MAX_WINDOW);
+  layers = env_int("KPI2_LAYERS", MAX_LAYERS, 1, MAX_LAYERS);
   const char* mode = getenv("KPI2_MODE");
   only_std = mode != NULL && strcmp(mode, "std") == 0;
   csv = env_file("KPI2_CSV");

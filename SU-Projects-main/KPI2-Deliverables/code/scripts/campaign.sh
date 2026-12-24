@@ -1,5 +1,5 @@
 #!/bin/bash
-# All official KPI 2 experiments, about 45 minutes. A finished run is not repeated, so it can be restarted.
+# All official KPI 2 experiments, about 50 minutes. A finished run is not repeated, so it can be restarted.
 #   campaign.sh [results folder]
 set -u
 cd "$(dirname "$0")"
@@ -37,6 +37,8 @@ for s in frozen slow fast static; do scenario $s 3; done
 for r in 1 2 3; do
   run sweep-$r "" 6M $(for T in 20 10 5 2 1 0.4 0.2; do echo "T$T:22:sine,8,5,$T"; done)
 done
-# E5: overhead
+# E5: more load on a stable channel (6 -> 10 Mbit/s): the entropy must not move
+for r in 1 2 3; do run load-$r "" 6M before:20:$FIXED during:40:$FIXED after:20:$FIXED --extra during:4M; done
+# E6: overhead
 [ -f "$OUT/overhead.csv" ] || { ./testbed.sh restart | tail -1; ./measure_overhead.py "$OUT/overhead.csv" 5 15; }
 echo "CAMPAIGN END $(date +%T)"

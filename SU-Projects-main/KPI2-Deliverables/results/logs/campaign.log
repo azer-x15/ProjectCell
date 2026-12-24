@@ -1,0 +1,58 @@
+== baseline-1 (try 1) 22:54:56
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/baseline-1
+== baseline-2 (try 1) 22:56:02
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/baseline-2
+== baseline-3 (try 1) 22:57:07
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/baseline-3
+== static-1 (try 1) 22:58:11
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/static-1
+== slow-1 (try 1) 22:59:57
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/slow-1
+== fast-1 (try 1) 23:01:42
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/fast-1
+== frozen-1 (try 1) 23:03:28
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/frozen-1
+== fast-2 (try 1) 23:05:13
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/fast-2
+== frozen-2 (try 1) 23:06:59
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/frozen-2
+== static-2 (try 1) 23:08:44
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/static-2
+== slow-2 (try 1) 23:10:29
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/slow-2
+== frozen-3 (try 1) 23:12:14
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/frozen-3
+== slow-3 (try 1) 23:13:59
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/slow-3
+== fast-3 (try 1) 23:15:45
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/fast-3
+== static-3 (try 1) 23:17:30
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/static-3
+== sweep-1 (try 1) 23:19:16
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/sweep-1
+== sweep-2 (try 1) 23:22:15
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/sweep-2
+== sweep-3 (try 1) 23:25:13
+Ready. UE IP: 10.0.0.3
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/sweep-3
+Ready. UE IP: 10.0.0.3
+iperf3: interrupt - the client has terminated
+saved /ProjetCell/SU-Projects-main/KPI2-Deliverables/results/raw/overhead.csv
+CAMPAIGN END 23:34:00

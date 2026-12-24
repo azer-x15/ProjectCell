@@ -1,0 +1,63 @@
+{
+ "rate": "6M",
+ "extra": "",
+ "period_ms": 1000,
+ "window": 10,
+ "note": "",
+ "phases": [
+  {
+   "phase": "T20",
+   "profile": "sine,8,5,20",
+   "start": 1798154731.3808153,
+   "end": 1798154753.3808153
+  },
+  {
+   "phase": "T10",
+   "profile": "sine,8,5,10",
+   "start": 1798154753.3810034,
+   "end": 1798154775.3810034
+  },
+  {
+   "phase": "T5",
+   "profile": "sine,8,5,5",
+   "start": 1798154775.381101,
+   "end": 1798154797.381101
+  },
+  {
+   "phase": "T2",
+   "profile": "sine,8,5,2",
+   "start": 1798154797.3811982,
+   "end": 1798154819.3811982
+  },
+  {
+   "phase": "T1",
+   "profile": "sine,8,5,1",
+   "start": 1798154819.381526,
+   "end": 1798154841.381526
+  },
+  {
+   "phase": "T0.4",
+   "profile": "sine,8,5,0.4",
+   "start": 1798154841.3816233,
+   "end": 1798154863.3816233
+  },
+  {
+   "phase": "T0.2",
+   "profile": "sine,8,5,0.2",
+   "start": 1798154863.3816981,
+   "end": 1798154885.3816981
+  }
+ ],
+ "exit_codes": [
+  [
+   "iperf3",
+   0
+  ],
+  [
+   "xapp_kpi2_mcs_entropy",
+   0
+  ]
+ ],
+ "update_interval_s": 0.02,
+ "link_ok_at_end": true
+}
