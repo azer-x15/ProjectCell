@@ -12,6 +12,9 @@ SWAP=${SWAP:-/swapfile-cell}
 GNB_CONF=${GNB_CONF:-$PROJ/confs/gnb.sa.band78.fr1.106PRB.usrpb210.conf}
 UE_CONF=${UE_CONF:-$PROJ/confs/ue.conf}
 CORE="mysql oai-nrf oai-udr oai-udm oai-ausf oai-amf oai-smf oai-upf oai-ext-dn"
+# oai-upf is pinned to CPU 0 with a lower real-time priority (84) than the gNB and UE threads (97). If they share
+# CPU 0, downlink traffic stops for 1-2 s at random, so the gNB and UE get the other CPUs.
+RAN_CPUS=${RAN_CPUS:-1-$(($(nproc) - 1))}
 mkdir -p "$RUN"
 LAUNCHED=""
 
@@ -80,11 +83,11 @@ start() {
   launch ric "$RIC/examples/ric" ./nearRT-RIC
   wait_for 20 "RIC listening on SCTP 36421" sh -c "ss -lnA sctp | grep -q :36421" || die "see $RUN/ric.log"
   echo "[3/4] gNB"
-  launch gnb "$OAI" ./nr-softmodem -O "$GNB_CONF" --rfsim -E ${GNB_ARGS:-}
+  launch gnb "$OAI" taskset -c "$RAN_CPUS" ./nr-softmodem -O "$GNB_CONF" --rfsim -E ${GNB_ARGS:-}
   wait_for 60 "RFsim server on TCP 4043" sh -c "ss -lnt | grep -q :4043" || die "see $RUN/gnb.log"
   wait_for 30 "E2 setup with RIC" grep -q "E2 SETUP RESPONSE rx" "$RUN/gnb.log" || die "no E2 setup, see $RUN/gnb.log"
   echo "[4/4] UE"
-  launch ue "$OAI" env LD_LIBRARY_PATH=. ./nr-uesoftmodem -O "$UE_CONF" --rfsim -E \
+  launch ue "$OAI" taskset -c "$RAN_CPUS" env LD_LIBRARY_PATH=. ./nr-uesoftmodem -O "$UE_CONF" --rfsim -E \
     -r 106 --numerology 1 --band 78 -C 3619200000 --rfsimulator.[0].serveraddr 127.0.0.1 ${UE_ARGS:-}
   wait_for 90 "PDU session on oaitun_ue1" sh -c "ip -4 addr show oaitun_ue1 | grep -q inet" || die "UE has no IP, see $RUN/ue.log"
   echo "Ready. UE IP: $(ue_ip)"

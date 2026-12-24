@@ -34,7 +34,7 @@ Nothing of ours starts at boot except Docker itself: run `cell.sh start` after a
 | Build logs | `/opt/cell/logs/` |
 
 Variables read by `cell.sh`: `OAI`, `RIC` (build folders), `RUN` (logs), `GNB_CONF`, `UE_CONF`, `GNB_ARGS`, `UE_ARGS`
-(extra options), `CORE_TIMEOUT` (s). `XAPP_DURATION` (s) is read by the xApp.
+(extra options), `RAN_CPUS` (CPUs for gNB and UE; default all except 0, which `oai-upf` needs), `CORE_TIMEOUT` (s). `XAPP_DURATION` (s) is read by the xApp.
 
 ## Kernel settings applied by `cell.sh start` (not persistent)
 
