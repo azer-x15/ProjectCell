@@ -1,0 +1,137 @@
+HOW TO TEST KPI 2 BY YOURSELF
+=============================
+You need 4 terminals on the VM. Total time: about 15 minutes.
+Lines that start with  $  are commands: copy them WITHOUT the $.
+To understand the numbers, read  how_to_understand.pdf  (same folder).
+
+
+STEP 0 - IN EVERY TERMINAL, FIRST
+---------------------------------
+$ sudo -i
+$ cd /ProjetCell/SU-Projects-main/KPI2-Deliverables
+
+
+STEP 1 - START THE NETWORK (any terminal, about 1 minute)
+---------------------------------------------------------
+$ code/scripts/testbed.sh start
+$ code/scripts/testbed.sh status
+
+  Good result: the last line is   ping UE -> ext-dn   ok
+
+
+STEP 2 - PREPARE THE 4 TERMINALS (in this order)
+------------------------------------------------
+
+TERMINAL 1 : the server that sends the data. Leave it open.
+$ docker exec oai-ext-dn pkill iperf3
+$ docker exec -it oai-ext-dn iperf3 -s
+
+  Good result:  Server listening on 5201
+  (The first command stops an old server. It prints nothing.)
+
+TERMINAL 2 : the radio channel. Start with a stable channel.
+$ code/scripts/set_channel.py stable
+
+TERMINAL 3 : the traffic, 6 Mbit/s from the network to the phone, for 10 minutes.
+$ UE=$(ip -4 -o addr show oaitun_ue1 | awk '{print $4}' | cut -d/ -f1); echo $UE
+$ iperf3 -c 192.168.70.135 -B $UE -R -u -b 6M -l 1300 -t 600
+
+  Good result: the first command prints an address such as 10.0.0.3,
+  then iperf3 prints one line per second with about 6 Mbits/sec.
+
+TERMINAL 4 : our KPI. This is the terminal to WATCH.
+$ code/xapp/build/xapp_kpi2_mcs_entropy
+
+  Good result: one line per second, like this:
+  111.2s  H=0.00 bit | mean MCS=13.0 | throughput=  6.17 Mbit/s | PRB used= 32 % | delay=  1.8 ms | UEs=1
+
+
+STEP 3 - THE TESTS
+------------------
+Always WAIT 15 SECONDS after a change before you read the values
+(the KPI looks at the last 10 seconds).
+Your numbers will be close to these, not exactly the same.
+
+TEST A : stable channel
+  Terminal 2:  $ code/scripts/set_channel.py stable
+  Expect:      H about 0      MCS 13     throughput 6.2    PRB about 31 %
+
+TEST B : slow fading (the channel goes up and down every 10 s)
+  Terminal 2:  $ code/scripts/set_channel.py slow
+  Expect:      H about 3      MCS 12     throughput 6.2    PRB moves between 18 and 55 %
+  Stop with Ctrl+C in terminal 2. The channel is stable again; H goes back to 0 in about 10 s.
+
+TEST C : fast fading (up and down every 0.4 s)
+  Terminal 2:  $ code/scripts/set_channel.py fast
+  Expect:      H about 1.3    MCS 8.5    throughput 6.2    PRB about 47 %
+  Stop with Ctrl+C in terminal 2.
+
+  >>> A, B, C have the SAME throughput but a DIFFERENT H. This is the main result of the project.
+
+TEST D : more traffic, stable channel
+  Terminal 3:  Ctrl+C, then
+               $ iperf3 -c 192.168.70.135 -B $UE -R -u -b 10M -l 1300 -t 600
+  Expect:      H about 0      MCS 13     throughput 10.3   PRB about 52 %
+  Lesson:      PRB goes up because of the traffic. H does not move, because the channel did not change.
+  Go back to 6 Mbit/s: Ctrl+C, then the same command with  -b 6M
+
+TEST E : very bad channel, but it does not move
+  Terminal 2:  $ code/scripts/set_channel.py 18
+  Expect:      H about 0      MCS 2      throughput falls to about 3.6    PRB about 90 %    delay: several seconds
+  Lesson:      H = 0 does NOT mean "good". It means "the MCS does not move".
+  IMPORTANT:   go back with   $ code/scripts/set_channel.py stable    and wait 20 s.
+
+TEST F : maximum speed
+  Terminal 2:  $ code/scripts/set_channel.py 0
+  Terminal 3:  Ctrl+C, then   $ iperf3 -c 192.168.70.135 -B $UE -R -t 15
+  Expect:      35 to 45 Mbit/s, MCS about 24, H below 0.5 at the end
+
+TEST G (optional) : the MCS is blocked at 6
+  Stop terminals 3 and 4 with Ctrl+C. Then in terminal 2:
+  $ GNB_ARGS="--MACRLCs.[0].dl_max_mcs 6" code/scripts/testbed.sh restart
+  $ code/scripts/set_channel.py slow
+  Start terminals 3 and 4 again (the same commands as in step 2).
+  Expect:      H = 0.00       MCS 6      throughput 6.2    PRB about 64 %
+  Lesson:      the channel moves, but the MCS cannot follow. H = 0 can also mean "blocked".
+  GO BACK TO NORMAL: Ctrl+C in terminals 2, 3 and 4, then   $ code/scripts/testbed.sh restart
+
+
+STEP 4 - SAVE YOUR RESULTS IN A FILE (optional)
+-----------------------------------------------
+Terminal 4:
+$ KPI2_CSV=/tmp/my_test.csv code/xapp/build/xapp_kpi2_mcs_entropy
+Stop with Ctrl+C, then look at the last lines:
+$ (head -1 /tmp/my_test.csv; tail -10 /tmp/my_test.csv) | column -s, -t | less -S
+You can also open this file in Excel or LibreOffice.
+Useful columns: entropy_bits, mean_mcs, thp_dl_kbps (divide by 1000 for Mbit/s), prb_tot_dl_pct.
+
+
+STEP 5 - STOP
+-------------
+Ctrl+C in terminals 1, 2, 3 and 4. The network can stay on. To stop it too:
+$ code/scripts/testbed.sh stop
+
+
+OTHER USEFUL COMMANDS (terminal 3, when no other iperf3 is running)
+-------------------------------------------------------------------
+Is the phone connected?        $ ping -I $UE -c 5 192.168.70.135
+Upload (phone to network):     $ iperf3 -c 192.168.70.135 -B $UE -t 15
+Our KPI is about DOWNLOAD only, so the upload does not change it.
+
+What the iperf3 options mean:
+  -c ADDRESS   connect to this server        -B $UE   go through the 5G phone, not through the VM network
+  -R           download (server to phone)    -u       UDP: send at a fixed speed
+  -b 6M        speed: 6 Mbit/s               -l 1300  packet size in bytes
+  -t 600       duration in seconds
+  Without -u and -b, iperf3 uses TCP and goes as fast as it can.
+
+
+PROBLEMS
+--------
+"Connection refused" / "Connection reset"  -> the server is not ready. Check terminal 1, wait 3 s, run it again.
+"the server is busy running a test"        -> another iperf3 is still running. Stop it with Ctrl+C.
+"address already in use" in terminal 1     -> run the pkill command of step 2 again.
+H=(no data)                                -> there is no download traffic. Look at terminal 3.
+"No E2 node connected to the RIC"          -> $ code/scripts/testbed.sh restart
+The phone lost the network, or no address  -> $ code/scripts/testbed.sh restart
+After a restart: run the  UE=...  line again in terminal 3, and start terminals 3 and 4 again.

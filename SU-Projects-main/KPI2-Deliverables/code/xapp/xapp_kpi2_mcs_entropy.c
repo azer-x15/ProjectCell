@@ -113,9 +113,9 @@ static void write_line(int64_t now, kpi2_result_t const* win, kpi2_result_t cons
 {
   const double t = (now - t0_us) / 1e6;
   const bool std_ok = n_ue > 0 && now - std_time_us < 2 * (int64_t)period_ms * 1000; // not a stale value
-  printf("%7.1fs  H=%s%.2f bit  mean MCS=%4.1f  top MCS=%3.0f%%  | thp DL=%8.1f kbps  RLC delay=%8.0f us  UEs=%zu\n",
-         t, win->valid ? "" : "(no data) ", win->entropy, win->mean_mcs, 100 * win->top_share,
-         std_ok ? std_val[THP_DL] : NAN, std_ok ? std_val[DELAY_DL] : NAN, n_ue);
+  printf("%6.1fs  H=%s%.2f bit | mean MCS=%4.1f | throughput=%6.2f Mbit/s | PRB used=%3.0f %% | delay=%5.1f ms | UEs=%zu\n",
+         t, win->valid ? "" : "(no data) ", win->entropy, win->mean_mcs, std_ok ? std_val[THP_DL] / 1000 : NAN,
+         std_ok ? std_val[PRB_DL] : NAN, std_ok ? std_val[DELAY_DL] / 1000 : NAN, n_ue);
   if (csv == NULL) return;
   fprintf(csv, "%.6f,%.3f", now / 1e6, t);
   csv_num(csv, win->valid, win->entropy);
