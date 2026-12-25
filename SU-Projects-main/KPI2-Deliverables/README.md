@@ -6,6 +6,7 @@ throughput does not change. It is computed in an xApp from the standard counter 
 | Folder or file | Content |
 |---|---|
 | `report.pdf` | the report |
+| `big_report.pdf` | The long book (174 pages): abbreviations, 5G and the architecture, the KPI, the code, how to test it yourself, good results, problems, exercises. Built by `code/report/build_big_report.sh` from the saved data |
 | `report_simple.pdf` | short version of the report, without technical details |
 | `guide/how_to_test.txt` | commands to test everything by hand, in 4 terminals |
 | `guide/how_to_understand.pdf` | how to read the values: units, meaning, conclusions |

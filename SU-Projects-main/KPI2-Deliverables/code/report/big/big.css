@@ -1,0 +1,27 @@
+body { font-size: 11.5pt; line-height: 1.62; }
+header { display: none; }
+@page { margin: 21mm 20mm 20mm; }
+@page { @top-right { content: string(chapter); font: 8.5pt "DejaVu Sans"; color: #888; } }
+h1 { font-size: 20pt; line-height: 1.3; margin: 0 0 6mm; break-before: page; string-set: chapter content(); }
+h1.first { break-before: auto; } h2 { font-size: 14pt; margin: 8mm 0 3mm; } h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+.header-section-number { margin-right: 3mm; }
+p, ul, ol { margin-bottom: 3.6mm; orphans: 3; widows: 3; } li { margin-bottom: 1.6mm; }
+table { font-size: 10pt; margin: 3mm 0 6mm; break-inside: auto; } tr { break-inside: avoid; } thead { display: table-header-group; }
+figure { margin: 5mm 0 6mm; } figcaption { font-size: 9.8pt; } figure img { max-width: 100%; }
+blockquote { margin: 3mm 0 5mm; padding: 2mm 5mm; background: #f7f7f7; border-radius: 2mm; } blockquote p { margin: 1mm 0; }
+.remember, .example, .try, .warning { border-left: 4px solid; padding: 3mm 5mm 1mm; margin: 4mm 0 6mm; break-inside: avoid; }
+.remember::before, .example::before, .try::before, .warning::before { font-weight: bold; display: block; margin-bottom: 1mm; }
+.remember { background: #e6f0fd; border-color: #257de0; } .remember::before { content: "Remember"; color: #1757ac; }
+.example { background: #f4f4f4; border-color: #8c8c8c; } .example::before { content: "Example"; color: #555; }
+.try { background: #e8f7f1; border-color: #0a9a6c; } .try::before { content: "Try it"; color: #087a55; }
+.warning { background: #fff4e0; border-color: #d98a00; } .warning::before { content: "Be careful"; color: #9a6200; }
+pre { font-size: 8.6pt; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; } pre code { font-size: 8.6pt; white-space: pre-wrap; }
+code { font-size: 9.6pt; } td code { font-size: 8.8pt; overflow-wrap: anywhere; } p code, li code { white-space: normal; overflow-wrap: anywhere; }
+pre.listing { break-inside: auto; font-size: 7.8pt; } pre.listing code { font-size: 7.8pt; }
+.formula { font-size: 13pt; }
+#toc-title { font-size: 20pt; color: #1757ac; break-before: page; margin-bottom: 5mm; font-weight: bold; }
+#TOC ul { list-style: none; padding-left: 0; margin: 0; } #TOC ul ul { padding-left: 9mm; } #TOC li { margin: 0; font-size: 9.6pt; line-height: 1.5; }
+#TOC > ul > li { font-weight: bold; margin-top: 2mm; font-size: 10.5pt; } #TOC > ul > li li { font-weight: normal; }
+#TOC a { color: inherit; text-decoration: none; } #TOC a::after { content: leader('.') target-counter(attr(href), page); font-weight: normal; }
+table.keep { break-inside: avoid; } h2.sheet, section.sheet > h2 { break-before: page; }
+pre.wide, pre.wide code { font-size: 6.9pt; }
