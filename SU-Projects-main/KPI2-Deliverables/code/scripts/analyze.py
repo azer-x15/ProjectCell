@@ -255,17 +255,19 @@ def main():
         ax.set_title(f"{l} [{u}]"); ax.margins(x=0.22); ax.invert_yaxis() if ax is axs[0] else None
     fig.tight_layout(); save(fig, "comparison")
 
-    # simple version for report_simple.md
-    easy = {"static": "Stable signal", "slow": "Slow changes", "fast": "Fast changes"}
-    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.1), sharey=True)
-    for ax, (c, l) in zip(axs, (("thp_dl_kbps", "Throughput [Mbit/s]"), ("entropy_bits", "Entropy, our KPI [bit]"))):
-        for i, k in enumerate(easy):
-            v = mean([mean(r.values(c, *r.steady("during"))) for r in group(k)])
-            ax.barh(i, v, height=0.5, color=COLOR[k])
-            ax.text(v, i, f"  {v:.1f}", va="center", fontsize=11, weight="bold")
-        ax.set_yticks(range(len(easy))); ax.set_yticklabels(easy.values(), color=INK, fontsize=10)
-        ax.set_title(l); ax.set_xticks([]); ax.grid(False); ax.spines["bottom"].set_visible(False); ax.margins(x=0.2)
-    axs[0].invert_yaxis(); fig.tight_layout(); save(fig, "comparison_simple")
+    # simple versions for report_simple.md (English) and report_simple_fr.md (French)
+    for name, easy, titles, comma in (
+            ("comparison_simple", ("Stable signal", "Slow changes", "Fast changes"), ("Throughput [Mbit/s]", "Entropy, our KPI [bit]"), "."),
+            ("comparison_simple_fr", ("Signal stable", "Variations lentes", "Variations rapides"), ("Débit [Mbit/s]", "Entropie, notre KPI [bit]"), ",")):
+        fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.1), sharey=True)
+        for ax, c, l in zip(axs, ("thp_dl_kbps", "entropy_bits"), titles):
+            for i, k in enumerate(("static", "slow", "fast")):
+                v = mean([mean(r.values(c, *r.steady("during"))) for r in group(k)])
+                ax.barh(i, v, height=0.5, color=COLOR[k])
+                ax.text(v, i, f"  {v:.1f}".replace(".", comma), va="center", fontsize=11, weight="bold")
+            ax.set_yticks(range(3)); ax.set_yticklabels(easy, color=INK, fontsize=10)
+            ax.set_title(l); ax.set_xticks([]); ax.grid(False); ax.spines["bottom"].set_visible(False); ax.margins(x=0.2)
+        axs[0].invert_yaxis(); fig.tight_layout(); save(fig, name)
 
     fig, axs = plt.subplots(1, len(main4), figsize=(7.2, 2.3), sharey=True)
     for ax, s in zip(axs, main4):

@@ -9,6 +9,7 @@ throughput does not change. It is computed in an xApp from the standard counter 
 | `report_simple.pdf` | short version of the report, without technical details |
 | `guide/how_to_test.txt` | commands to test everything by hand, in 4 terminals |
 | `guide/how_to_understand.pdf` | how to read the values: units, meaning, conclusions |
+| `report_simple_fr.pdf`, `guide/comment_tester_fr.txt`, `guide/comment_comprendre_fr.pdf` | the same three files in French |
 | `KPI_DEFINITION.md` | formal definition: unit, window, scope, formula |
 | `code/xapp/` | xApp source, unit tests, build script |
 | `code/scripts/` | testbed, channel control, experiments, overhead, analysis |
